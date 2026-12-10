@@ -94,6 +94,33 @@ or unlink providers under **Settings → Security** in the web app.
 At each provider, register `https://<API_HOST>/auth/external/<key>/callback` as the redirect URI. Every
 link stores the key, so don't rename it later.
 
+### Sign in with Apple {#sign-in-with-apple}
+
+Sign in with Apple is optional. Leave the four variables below empty to turn it off. Users can then
+sign in and create accounts with Apple, and Apple is the main option on iPhone and iPad.
+
+**In your Apple Developer account:**
+
+1. Enable **Sign in with Apple** on your App ID and make it the primary App ID.
+2. Register a Services ID. Its identifier is your `APPLE_CLIENT_ID`.
+3. In the Services ID, add your domain and this return URL: `https://<your-host>/auth/external/apple/callback`.
+4. Create a key with **Sign in with Apple** enabled. Download the `.p8` file. Apple lets you download
+   it once.
+5. Note your Team ID and the Key ID.
+
+**In `config/backend.env`:**
+
+| Variable | Value |
+|---|---|
+| `APPLE_CLIENT_ID` | The Services ID. |
+| `APPLE_TEAM_ID` | Your Apple Developer Team ID. |
+| `APPLE_KEY_ID` | The ID of the key. |
+| `APPLE_PRIVATE_KEY` | The contents of the `.p8` file. You can write the line breaks as `\n`. |
+
+The server creates the Apple client secret itself. The secret is valid for 30 days, and the server
+renews it automatically, so you have nothing to rotate. Whether Apple can create accounts also
+depends on [`SignUp:SwitzerlandOnly`](#limit-sign-ups-to-switzerland).
+
 ### Email (SMTP)
 
 Verification and password-reset mails go out over SMTP:
@@ -329,7 +356,7 @@ The web app and the mobile app show the sign-up notice, including that absence r
 Set `SignUp:SwitzerlandOnly` to `true` (`SignUp__SwitzerlandOnly=true` in `config/backend.env`) to accept new accounts only from Swiss networks. It's off by default.
 
 - Password sign-ups from other networks get an error. The server only compares the address with a built-in list, and doesn't store or log it.
-- OIDC providers can't create accounts, whatever `AllowSignUp` says. Accounts that already linked a provider keep using it.
+- Provider sign-ups (Apple, Google, Microsoft, Gaggao ID, and OIDC providers) follow the same rule. A new account from another network is refused, and accounts that already exist sign in from anywhere.
 - Existing accounts keep working from anywhere. Private mode has no account, so this doesn't affect it.
 - Users also confirm "I attend a school in Switzerland." The server stores the time on the account, and private mode stores it on the device. With the setting off, nobody is asked. The confirmation doesn't replace the network check.
 - New school connections only reach `.ch` hosts and `www.schul-netz.com`. This covers linking in account mode and the sign-in routes in private mode. Accounts already linked keep working. It doesn't cover Microsoft accounts, which aren't tied to a school.

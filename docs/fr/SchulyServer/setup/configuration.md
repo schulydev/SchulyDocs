@@ -99,6 +99,34 @@ bouton « Continue with ... ». Les utilisateurs connectés lient ou délient de
 Chez chaque fournisseur, enregistre `https://<API_HOST>/auth/external/<key>/callback` comme URI de redirection.
 Chaque liaison stocke la clé, donc ne la renomme pas plus tard.
 
+### Connexion avec Apple {#sign-in-with-apple}
+
+La connexion avec Apple est optionnelle. Laisse les quatre variables ci-dessous vides pour la
+désactiver. Les utilisateurs peuvent alors se connecter et créer des comptes avec Apple, et Apple est
+l'option principale sur iPhone et iPad.
+
+**Dans ton compte Apple Developer :**
+
+1. Active **Sign in with Apple** sur ton App ID et fais-en l'App ID principal.
+2. Enregistre un Services ID. Son identifiant est ton `APPLE_CLIENT_ID`.
+3. Dans le Services ID, ajoute ton domaine et cette URL de retour : `https://<your-host>/auth/external/apple/callback`.
+4. Crée une clé avec **Sign in with Apple** activé. Télécharge le fichier `.p8`. Apple ne permet de le
+   télécharger qu'une fois.
+5. Note ton Team ID et le Key ID.
+
+**Dans `config/backend.env` :**
+
+| Variable | Valeur |
+|---|---|
+| `APPLE_CLIENT_ID` | Le Services ID. |
+| `APPLE_TEAM_ID` | Le Team ID de ton compte Apple Developer. |
+| `APPLE_KEY_ID` | L'ID de la clé. |
+| `APPLE_PRIVATE_KEY` | Le contenu du fichier `.p8`. Tu peux écrire les retours à la ligne `\n`. |
+
+Le serveur crée lui-même le secret client Apple. Il est valable 30 jours et le serveur le renouvelle
+automatiquement, tu n'as rien à faire tourner. La possibilité pour Apple de créer des comptes dépend
+aussi de [`SignUp:SwitzerlandOnly`](#limiter-les-inscriptions-a-la-suisse).
+
 ### E-mail (SMTP)
 
 Les mails de vérification et de réinitialisation du mot de passe partent par SMTP :
@@ -250,7 +278,7 @@ En général, tu ne définis que ces deux paramètres. Les durées de vie des je
 Définis `SignUp:SwitzerlandOnly` sur `true` (`SignUp__SwitzerlandOnly=true` dans `config/backend.env`) pour n'accepter de nouveaux comptes que depuis des réseaux suisses. C'est désactivé par défaut.
 
 - Les inscriptions par mot de passe depuis d'autres réseaux reçoivent une erreur. Le serveur compare seulement l'adresse à une liste intégrée, sans la stocker ni la journaliser.
-- Les fournisseurs OIDC ne peuvent pas créer de comptes, quelle que soit la valeur de `AllowSignUp`. Les comptes qui ont déjà lié un fournisseur continuent à l'utiliser.
+- Les inscriptions par fournisseur (Apple, Google, Microsoft, Gaggao ID et fournisseurs OIDC) suivent la même règle. Un nouveau compte depuis un autre réseau est refusé, et les comptes existants se connectent de partout.
 - Les comptes existants continuent à fonctionner partout. Le mode privé n'a pas de compte et n'est donc pas concerné.
 - Une adresse suisse doit atteindre le serveur. Derrière un proxy, définis correctement `ForwardedHeaders:KnownNetworks`, sinon toutes les inscriptions sont refusées.
 
