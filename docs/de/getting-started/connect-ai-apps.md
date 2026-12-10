@@ -20,6 +20,12 @@ Datenschutzbestimmungen. Erlaube deshalb nur, was sie braucht.
 3. Wähle unter **Set up your client** deine App und folge ihren Schritten.
 4. Wenn sich dein Browser öffnet, prüfe die Berechtigungen und wähle **Allow**.
 
+Du musst nichts von Hand registrieren. Apps weisen sich mit einer öffentlichen Adresse aus (ein Client-ID-Metadatendokument), und die Freigabeseite zeigt den Namen der App und die Webadresse, von der sie geladen wurde. Prüfe diese Adresse, bevor du den Zugriff erlaubst.
+
+::: tip Vor dieser Änderung verbunden?
+Apps, die über die ältere Registrierung verbunden waren, wurden entfernt. Öffne die App und verbinde sie erneut.
+:::
+
 Die Seite enthält Schritte für Claude Code, Claude Desktop, ChatGPT, Cursor, VS Code, Windsurf, Gemini CLI
 und Codex CLI. Jede andere App, die entfernte MCP-Server unterstützt, kann die **Server URL** auf dieser
 Seite nutzen.
@@ -35,8 +41,8 @@ eine App etwas löschen darf, schalte **Allow deleting** ein. Du kannst diese Be
 
 ## API-Key nutzen
 
-Manche Tools können keinen Browser öffnen. Erstelle für sie unter **API keys** einen Key und trage ihn
-im Tool ein. Schuly zeigt den Key nur einmal an. Behandle ihn wie ein Passwort.
+Manche Tools können keinen Browser öffnen oder unterstützen die oben beschriebene Anmeldung nicht. Erstelle für sie unter **API keys** einen Key und trage ihn
+im Tool ein. Schuly zeigt den Key nur einmal an. Behandle ihn wie ein Passwort. Derselbe Key funktioniert auch in der [öffentlichen API](api-keys.md).
 
 ## Aktivität ansehen und App trennen
 

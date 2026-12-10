@@ -25,7 +25,8 @@ später ändern.
 
 - [Zwei-Faktor-Codes in Schuly einrichten](authenticator.md), damit du keine separate Authenticator-App brauchst.
 - [Helply fragen](helply.md), den KI-Assistenten in der Web-App.
-- [Eine KI-App verbinden](connect-ai-apps.md), zum Beispiel Claude oder ChatGPT, mit deinen Schuldaten.
+- [Eine KI-App verbinden](connect-ai-apps.md), zum Beispiel Claude oder ChatGPT, mit deinen Schuldaten.
+- [API-Keys und öffentliche API](api-keys.md), für Skripte und Tools ohne Browser.
 
 ## Hilfe erhalten
 
