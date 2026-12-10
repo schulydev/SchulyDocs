@@ -94,6 +94,34 @@ o scollegano i provider sotto **Settings → Security** nell'app web.
 Presso ogni provider, registra `https://<API_HOST>/auth/external/<key>/callback` come URI di reindirizzamento. Ogni
 collegamento memorizza la chiave, quindi non rinominarla in seguito.
 
+### Accesso con Apple {#sign-in-with-apple}
+
+L'accesso con Apple è facoltativo. Lascia vuote le quattro variabili qui sotto per disattivarlo. Gli
+utenti possono allora accedere e creare account con Apple, e Apple è l'opzione principale su iPhone e
+iPad.
+
+**Nel tuo account Apple Developer:**
+
+1. Attiva **Sign in with Apple** sul tuo App ID e rendilo l'App ID principale.
+2. Registra un Services ID. Il suo identificatore è il tuo `APPLE_CLIENT_ID`.
+3. Nel Services ID, aggiungi il tuo dominio e questo URL di ritorno: `https://<your-host>/auth/external/apple/callback`.
+4. Crea una chiave con **Sign in with Apple** attivo. Scarica il file `.p8`. Apple permette di
+   scaricarlo una sola volta.
+5. Annota il Team ID e il Key ID.
+
+**In `config/backend.env`:**
+
+| Variabile | Valore |
+|---|---|
+| `APPLE_CLIENT_ID` | Il Services ID. |
+| `APPLE_TEAM_ID` | Il Team ID del tuo account Apple Developer. |
+| `APPLE_KEY_ID` | L'ID della chiave. |
+| `APPLE_PRIVATE_KEY` | Il contenuto del file `.p8`. Puoi scrivere le interruzioni di riga come `\n`. |
+
+Il server crea da solo il segreto client di Apple. È valido 30 giorni e il server lo rinnova
+automaticamente, non devi ruotare nulla. Se Apple può creare account dipende anche da
+[`SignUp:SwitzerlandOnly`](#limitare-le-registrazioni-alla-svizzera).
+
 ### Email (SMTP)
 
 Le mail di verifica e di reimpostazione della password vengono inviate tramite SMTP:
@@ -242,7 +270,7 @@ Di norma imposti solo queste due. Le durate dei token e i limiti si trovano anch
 Imposta `SignUp:SwitzerlandOnly` su `true` (`SignUp__SwitzerlandOnly=true` in `config/backend.env`) per accettare nuovi account solo da reti svizzere. Di default è disattivato.
 
 - Le registrazioni con password da altre reti ricevono un errore. Il server confronta l'indirizzo solo con un elenco integrato, senza salvarlo né registrarlo nei log.
-- I provider OIDC non possono creare account, qualunque sia il valore di `AllowSignUp`. Gli account che hanno già collegato un provider continuano a usarlo.
+- Le registrazioni tramite provider (Apple, Google, Microsoft, Gaggao ID e provider OIDC) seguono la stessa regola. Un nuovo account da un'altra rete viene rifiutato, e gli account esistenti accedono da ovunque.
 - Gli account esistenti continuano a funzionare ovunque. La modalità privata non ha un account e quindi non è interessata.
 - Un indirizzo svizzero deve raggiungere il server. Dietro un proxy, imposta correttamente `ForwardedHeaders:KnownNetworks`, altrimenti ogni registrazione viene rifiutata.
 

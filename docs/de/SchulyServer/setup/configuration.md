@@ -92,6 +92,34 @@ in der Web-App unter **Settings → Security**.
 Registriere bei jedem Provider `https://<API_HOST>/auth/external/<key>/callback` als Redirect-URI. Jede Verknüpfung speichert
 den Schlüssel. Benenne ihn deshalb später nicht um.
 
+### Mit Apple anmelden {#sign-in-with-apple}
+
+Die Anmeldung mit Apple ist optional. Lass die vier Variablen unten leer, um sie auszuschalten. Nutzer
+können sich dann mit Apple anmelden und Konten erstellen, und Apple ist auf iPhone und iPad die
+Hauptoption.
+
+**In deinem Apple-Developer-Konto:**
+
+1. Aktiviere **Sign in with Apple** für deine App ID und mache sie zur primären App ID.
+2. Registriere eine Services ID. Ihre Kennung ist deine `APPLE_CLIENT_ID`.
+3. Füge in der Services ID deine Domain und diese Return-URL hinzu: `https://<your-host>/auth/external/apple/callback`.
+4. Erstelle einen Schlüssel mit aktiviertem **Sign in with Apple**. Lade die `.p8`-Datei herunter.
+   Apple erlaubt den Download nur einmal.
+5. Notiere deine Team ID und die Key ID.
+
+**In `config/backend.env`:**
+
+| Variable | Wert |
+|---|---|
+| `APPLE_CLIENT_ID` | Die Services ID. |
+| `APPLE_TEAM_ID` | Die Team ID deines Apple-Developer-Kontos. |
+| `APPLE_KEY_ID` | Die ID des Schlüssels. |
+| `APPLE_PRIVATE_KEY` | Der Inhalt der `.p8`-Datei. Zeilenumbrüche kannst du als `\n` schreiben. |
+
+Der Server erstellt das Apple-Client-Secret selbst. Es ist 30 Tage gültig und der Server erneuert es
+automatisch, du musst nichts rotieren. Ob Apple Konten erstellen darf, hängt auch von
+[`SignUp:SwitzerlandOnly`](#registrierungen-auf-die-schweiz-beschranken) ab.
+
 ### E-Mail (SMTP)
 
 Verifizierungs- und Reset-Mails gehen über SMTP hinaus:
@@ -239,7 +267,7 @@ Normalerweise setzt du nur diese zwei. Token-Laufzeiten und Limits liegen ebenfa
 Setze `SignUp:SwitzerlandOnly` auf `true` (`SignUp__SwitzerlandOnly=true` in `config/backend.env`), um neue Konten nur aus Schweizer Netzen anzunehmen. Standardmässig ist das aus.
 
 - Registrierungen mit Passwort aus anderen Netzen erhalten eine Fehlermeldung. Der Server vergleicht die Adresse nur mit einer eingebauten Liste und speichert oder protokolliert sie nicht.
-- OIDC-Anbieter können keine Konten erstellen, egal was `AllowSignUp` sagt. Konten, die bereits einen Anbieter verknüpft haben, nutzen ihn weiter.
+- Registrierungen über Anbieter (Apple, Google, Microsoft, Gaggao ID und OIDC-Anbieter) folgen derselben Regel. Ein neues Konto aus einem anderen Netz wird abgelehnt, bestehende Konten melden sich von überall an.
 - Bestehende Konten funktionieren weiterhin überall. Der private Modus hat kein Konto und ist deshalb nicht betroffen.
 - Eine Schweizer Adresse muss den Server erreichen. Setze hinter einem Proxy `ForwardedHeaders:KnownNetworks` korrekt, sonst wird jede Registrierung abgelehnt.
 

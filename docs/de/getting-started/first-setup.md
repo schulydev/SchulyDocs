@@ -7,13 +7,38 @@ title: 3. Schule verbinden
 
 ## Mit einem Schuly-Konto
 
-1. Melde dich an oder wähle die Registrierung. Zum Registrieren gibst du einen Benutzernamen, eine
-   E-Mail-Adresse und ein Passwort mit mindestens 8 Zeichen ein.
-2. Bestätige deine E-Mail-Adresse über den Link in der E-Mail, die du erhältst.
+1. Melde dich an oder erstelle ein Konto. Du kannst Apple, Google, Microsoft oder Gaggao ID nutzen
+   oder einen Benutzernamen, eine E-Mail-Adresse und ein Passwort mit mindestens 8 Zeichen eingeben.
+   Siehe [Anmeldeoptionen](#anmeldeoptionen).
+2. Wenn du ein Passwort verwendet hast, bestätige deine E-Mail-Adresse über den Link in der E-Mail, die du erhältst.
 3. Wähle dein Schulsystem aus der Liste.
 4. Melde dich mit deinem Schul-Login an.
 
 Schuly synchronisiert deine Daten danach im Hintergrund.
+
+## Anmeldeoptionen
+
+Du kannst dich bei Schuly mit Apple, Google, Microsoft oder Gaggao ID anmelden und damit auch ein neues
+Konto erstellen. Dafür brauchst du kein Passwort.
+
+- **iPhone und iPad:** **Weiter mit Apple** ist die Hauptoption. Unter **Weitere Anmeldeoptionen**
+  findest du Google, Microsoft und Gaggao ID.
+- **Android und Web:** Alle Optionen werden angezeigt, Apple zuerst.
+
+Früher musstest du dich mit einem Passwort registrieren und den Anbieter später verknüpfen. Jetzt
+kannst du das Konto direkt mit dem Anbieter erstellen.
+
+### E-Mail-Adresse verbergen
+
+Apple kann Schuly eine private Weiterleitungsadresse geben, die auf `@privaterelay.appleid.com`
+endet, statt deiner echten Adresse. E-Mails von Schuly erreichen dich weiterhin. Weil Schuly deine
+echte Adresse nicht kennt, kannst du dich nicht mit Passwort und echter Adresse anmelden. Melde dich
+mit Apple an oder lege zuerst ein Passwort für das Konto fest.
+
+### Neue Konten nur aus der Schweiz
+
+Ein neues Konto, mit Passwort oder Anbieter, kannst du nur aus einem Netz in der Schweiz erstellen.
+Die Anmeldung bei einem bestehenden Konto funktioniert von überall.
 
 ## Im privaten Modus
 
