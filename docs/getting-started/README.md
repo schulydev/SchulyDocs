@@ -23,7 +23,8 @@ Not sure what to pick? Use **Schuly Cloud** and a **Schuly account**. You can ch
 
 - [Set up two-factor codes](authenticator.md) in Schuly, so you don't need a separate authenticator app.
 - [Ask Helply](helply.md), the AI assistant in the web app.
-- [Connect an AI app](connect-ai-apps.md), such as Claude or ChatGPT, to your school data.
+- [Connect an AI app](connect-ai-apps.md), such as Claude or ChatGPT, to your school data.
+- [API keys and the public API](api-keys.md), for scripts and tools without a browser.
 
 ## Get help
 
