@@ -20,6 +20,12 @@ consenti solo ciò che le serve.
 3. Sotto **Set up your client**, scegli la tua app e segui i suoi passaggi.
 4. Quando si apre il browser, controlla le autorizzazioni e scegli **Allow**.
 
+Non devi registrare nulla a mano. Le app si identificano con un indirizzo pubblico (un documento di metadati dell'ID client), e la pagina di approvazione mostra il nome dell'app e l'indirizzo web da cui è stata caricata. Controlla quell'indirizzo prima di consentire l'accesso.
+
+::: tip Collegata prima di questa modifica?
+Le app collegate tramite la vecchia registrazione sono state rimosse. Apri l'app e collegala di nuovo.
+:::
+
 La pagina contiene i passaggi per Claude Code, Claude Desktop, ChatGPT, Cursor, VS Code, Windsurf, Gemini CLI
 e Codex CLI. Qualsiasi altra app che supporta i server MCP remoti può usare il **Server URL** su quella pagina.
 
@@ -33,8 +39,8 @@ valgono subito.
 
 ## Usa una chiave API
 
-Alcuni strumenti non possono aprire un browser. Per questi, crea una chiave sotto **API keys** e aggiungila allo strumento.
-Schuly mostra la chiave una sola volta. Trattala come una password.
+Alcuni strumenti non possono aprire un browser o non supportano l'accesso descritto sopra. Per questi, crea una chiave sotto **API keys** e aggiungila allo strumento.
+Schuly mostra la chiave una sola volta. Trattala come una password. La stessa chiave funziona anche sull'[API pubblica](api-keys.md).
 
 ## Vedi l'attività e scollega un'app
 
