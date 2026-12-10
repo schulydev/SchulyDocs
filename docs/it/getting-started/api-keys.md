@@ -49,7 +49,10 @@ https://<server>/openapi/public.json
 
 ## Limiti
 
-- Una chiave è limitata a 120 richieste al minuto. Oltre, l'API risponde `429`.
+- Ogni chiave è limitata a 120 richieste al minuto e 10.000 richieste al giorno.
+- Puoi avere al massimo 10 chiavi attive e creare al massimo 10 chiavi all'ora.
+- Il corpo delle richieste è limitato a 1 MB.
+- Se superi un limite, l'API risponde `429` con un'intestazione `Retry-After`. Attendi quel numero di secondi, poi riprova.
 - Una chiave senza data di scadenza scade dopo 90 giorni.
 
 ## Vedi l'attività e revoca una chiave

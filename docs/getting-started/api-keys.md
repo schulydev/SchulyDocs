@@ -46,7 +46,10 @@ https://<server>/openapi/public.json
 
 ## Limits
 
-- A key is limited to 120 requests per minute. Beyond that the API answers `429`.
+- Each key is limited to 120 requests per minute and 10,000 requests per day.
+- You can have at most 10 active keys and create at most 10 keys per hour.
+- Request bodies are limited to 1 MB.
+- When you exceed a limit, the API answers `429` with a `Retry-After` header. Wait that many seconds, then retry.
 - A key without an expiry date expires after 90 days.
 
 ## See activity and revoke a key

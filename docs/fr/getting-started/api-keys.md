@@ -50,7 +50,10 @@ https://<server>/openapi/public.json
 
 ## Limites
 
-- Une clé est limitée à 120 requêtes par minute. Au-delà, l'API répond `429`.
+- Chaque clé est limitée à 120 requêtes par minute et 10 000 requêtes par jour.
+- Tu peux avoir au maximum 10 clés actives et créer au maximum 10 clés par heure.
+- Les corps de requête sont limités à 1 Mo.
+- Si tu dépasses une limite, l'API répond `429` avec un en-tête `Retry-After`. Attends ce nombre de secondes, puis réessaie.
 - Une clé sans date d'expiration expire après 90 jours.
 
 ## Voir l'activité et révoquer une clé

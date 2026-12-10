@@ -48,7 +48,10 @@ https://<server>/openapi/public.json
 
 ## Limits
 
-- Ein Key ist auf 120 Anfragen pro Minute begrenzt. Darüber antwortet die API mit `429`.
+- Jeder Key ist auf 120 Anfragen pro Minute und 10'000 Anfragen pro Tag begrenzt.
+- Du kannst höchstens 10 aktive Keys haben und höchstens 10 Keys pro Stunde erstellen.
+- Request-Bodys sind auf 1 MB begrenzt.
+- Bei Überschreitung antwortet die API mit `429` und einem `Retry-After`-Header. Warte so viele Sekunden und versuche es dann erneut.
 - Ein Key ohne Ablaufdatum läuft nach 90 Tagen ab.
 
 ## Aktivität ansehen und Key widerrufen
